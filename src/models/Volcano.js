@@ -29,10 +29,10 @@ const volcanoSchema = new Schema ({
         type: String,
         required: [true, 'Description is required'],
     },
-    voteList : {
+    voteList : [{
         type: Types.ObjectId,
         ref: 'User',
-    },
+    }],
     owner : {
         type: Types.ObjectId,
         ref: 'User',

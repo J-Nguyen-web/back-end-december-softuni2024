@@ -63,10 +63,15 @@ volcanoController.post('/edit/:id', isLogged, async (req, res) => {
 });
 
 volcanoController.get('/vote/:id', isLogged, async (req, res) => {
+    console.log('vote')
     try {
+        console.log(req.params.id)
+        console.log(req.user.id)
         await volcanoService.vote(req.params.id, req.user.id)
-        res.redirect(`volcano/details/${req.params.id}`)
+        res.redirect(`/volcano/details/${req.params.id}`)
     } catch (error) {
+        console.log(error)
+        console.log('error')
         res.render('404', {err : getErrorMessage(error)})
     }
 })

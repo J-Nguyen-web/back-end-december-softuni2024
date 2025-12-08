@@ -29,13 +29,21 @@ export default {
     },
     
     async vote(volcanoId, userId) {
-        const volcano = await this.findById(volcanoId);
+        console.log('async')
+
+        const volcano = await Volcano.findById(volcanoId);
+        console.log(volcano)
+        
 
         if (volcano.owner.equals(userId)) {
-            throw new Error('Author cannot recommend their volcano entry!'); // will be catch in the productController
+            throw new Error('Author cannot recommend their volcano entry!'); // will be catch in the Controller
         }
 
         volcano.voteList.push(userId);
+        // return Volcano.findOneAndUpdate({volcanoId}, {$push: { voteList: userId } });
+
+        console.log(volcano)
+
         return volcano.save();
 
         // mongoDB magic
