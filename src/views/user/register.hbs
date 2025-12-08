@@ -1,0 +1,15 @@
+<div class="register-box">
+    <h1>{{title}}</h1>
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" id="name" name="username" placeholder="Username.." value="{{userData.username}}">
+        <label>Email</label>
+        <input type="email" id="email" name="email" placeholder="Email.." value="{{userData.email}}">
+        <label>Password</label>
+        <input type="password" id="password" name="password" placeholder="Password..">
+        <label>Confirm Password</label>
+        <input type="password" id="re-password" name="rePassword" placeholder="Confirm Password..">
+        <input type="submit" value="Submit">
+    </form>
+    <p>Already have an account? <a href="/user/login">Login here</a></p>
+</div>
