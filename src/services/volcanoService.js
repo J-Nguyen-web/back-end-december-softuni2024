@@ -15,8 +15,10 @@ export default {
 
         let query = Volcano.find()
 
-        if (filter.search) {
+        if (filter.search || filter.typeVolcano) {
             query = query.find({name: {$regex: filter.search, $options: 'i'}})
+            query = query.find({typeVolcano: {$regex: filter.typeVolcano, $options: 'i'}})
+            console.log(query)
         }
 
         return query
@@ -53,6 +55,7 @@ export default {
 
     async edit( volcanoId ,volcanoEdit, userId ) {
         const volcano = await Volcano.findById(volcanoId)
+        console.log('volcano')
         if (!volcano.owner.equals(userId)) {
             throw new Error('Authors cannot recommend their volcano entry!'); // will be catch in the productController
         }
